@@ -1,9 +1,26 @@
-# WPDM Premium Packages 匿名激活订阅篡改他人订单状态
+# CVE-2026-144509 — WPDM Premium Packages 匿名激活订阅篡改他人订单状态
 
 [English](README.md)
 
 - 漏洞发现时间：2026-10-21
 - 漏洞技术类型：未授权访问 / 越权数据修改
+
+## CVE 编号与修复状态
+
+| 字段 | CNA 已公开记录 |
+| --- | --- |
+| CVE | [CVE-2026-144509](https://www.cve.org/CVERecord?id=CVE-2026-144509) |
+| VulDB | [VDB-449501](https://vuldb.com/vuln/449501) · [提交 #1064173](https://vuldb.com/submit/1064173) |
+| 产品 / 厂商 | WordPress Premium Packages Plugin / W3 Eden |
+| 公开日期 | 2026-12-04 |
+| 报告者署名 | Huaike (VulDB User) |
+| 漏洞类型 | CWE-862 缺少授权校验 · CWE-863 授权校验不当 |
+| 记录列出的受影响版本 | 7.0、7.1、7.2、7.3.0 |
+| 记录列出的修复版本 | **7.3.1** |
+| CVSS 3.1 | **5.3 中危（Medium）** |
+| CVSS 4.0 | **6.9 中危（Medium）** |
+
+来源：[CVE 官方 JSON 记录](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/144xxx/CVE-2026-144509.json)，核对日期为 **2026-12-07**。CNA 将 **7.3.1** 列为修复版本；下文的本地复现记录对应 **7.3.0**。
 
 ## 漏洞描述
 
@@ -19,14 +36,15 @@ WPDM Premium Packages（wpdm-premium-packages）是 WordPress 下载管理插件
 
 ## 厂商与受影响版本
 
-- 漏洞厂商全称：Vedidero（WPDM / WPDM Premium Packages）
-- 产品厂商归属国家及地区：德国
-- Vendor's stated country/region: Inida
-- Vendor repository: [https://github.com/wp-premium-packages/wpdm-premium-packages](https://wordpress.org/plugins/wpdm-premium-packages/)
+- CNA 记录中的厂商：**W3 Eden**（WPDM Premium Packages）
+- 插件及更新页面：[WordPress.org](https://wordpress.org/plugins/wpdm-premium-packages/)
+- CNA 列出的受影响版本：**7.0、7.1、7.2、7.3.0**
+- CNA 列出的修复版本：**7.3.1**
+- 本地复现版本：WPDM Premium Packages **7.3.0**
 - 版本依据（源码常量行）：`wpdm-premium-packages.php:6` → `* Version: 7.3.0`
 - 版本依据（发布元数据）：`readme.txt:7` → `Stable tag: 7.3.0`
-- 最新版本证明（默认分支最新提交）：仓库 `wpdm-premium-packages.php` 第 6 行仍为 `Version: 7.3.0`
-- 最新发布标签：`readme.txt` 的 `Stable tag: 7.3.0`
+- 原始报告的版本快照：当时默认分支 `wpdm-premium-packages.php` 第 6 行为 `Version: 7.3.0`
+- 原始报告的发布元数据快照：`readme.txt` 的 `Stable tag: 7.3.0`
 
 ## 互联网资产证明
 
@@ -174,6 +192,10 @@ HTTP 400 {"code":"rest_missing_callback_param","message":"Missing parameter(s): 
 5. https://hsebox.smatos.pt
 
 ## 修复方案
+
+### 已公开的修复版本
+
+[CNA 记录](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/144xxx/CVE-2026-144509.json)将 **7.3.1** 列为修复版本。受影响部署应通过[厂商插件更新页面](https://wordpress.org/plugins/wpdm-premium-packages/)升级。
 
 ### 临时解决方案
 

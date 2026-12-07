@@ -1,9 +1,26 @@
-# Unauthenticated Subscription Activation in WPDM Premium Packages Can Alter Another User's Order Status
+# CVE-2026-144509 — Unauthenticated Subscription Activation in WPDM Premium Packages
 
 [简体中文](README.zh-CN.md)
 
 - Discovery date: 2026-10-21
 - Vulnerability type: Unauthorized access / unauthorized modification of order data
+
+## CVE assignment and status
+
+| Field | Published CNA record |
+| --- | --- |
+| CVE | [CVE-2026-144509](https://www.cve.org/CVERecord?id=CVE-2026-144509) |
+| VulDB | [VDB-449501](https://vuldb.com/vuln/449501) · [Submission #1064173](https://vuldb.com/submit/1064173) |
+| Product / vendor | Premium Packages Plugin for WordPress / W3 Eden |
+| Published | 2026-12-04 |
+| Reporter credit | Huaike (VulDB User) |
+| Weaknesses | CWE-862 Missing Authorization · CWE-863 Incorrect Authorization |
+| Affected versions listed | 7.0, 7.1, 7.2, 7.3.0 |
+| Fixed version listed | **7.3.1** |
+| CVSS 3.1 | **5.3 Medium** |
+| CVSS 4.0 | **6.9 Medium** |
+
+Source: [official CVE JSON record](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/144xxx/CVE-2026-144509.json), checked **2026-12-07**. The CNA lists **7.3.1** as the fixed version. The local reproduction below documents **7.3.0**.
 
 ## Vulnerability description
 
@@ -27,10 +44,11 @@ The SQL comparison appears in [Observed impact](#observed-impact). As controls, 
 
 ## Vendor and affected version
 
-- Vendor: Vedidero (WPDM / WPDM Premium Packages)
-- Vendor's stated country/region: Inida
-- Vendor repository: [https://github.com/wp-premium-packages/wpdm-premium-packages](https://wordpress.org/plugins/wpdm-premium-packages/)
-- Known affected version: WPDM Premium Packages 7.3.0
+- Vendor in the CNA record: **W3 Eden** (WPDM Premium Packages)
+- Plugin / update page: [WordPress.org](https://wordpress.org/plugins/wpdm-premium-packages/)
+- Affected versions listed by the CNA: **7.0, 7.1, 7.2, 7.3.0**
+- Fixed version listed by the CNA: **7.3.1**
+- Locally reproduced version: WPDM Premium Packages **7.3.0**
 - Source version evidence: `wpdm-premium-packages.php:6` contains `* Version: 7.3.0`
 - Release metadata evidence: `readme.txt:7` contains `Stable tag: 7.3.0`
 - Latest-version evidence recorded in the source report: line 6 of `wpdm-premium-packages.php` on the repository's default branch still stated `Version: 7.3.0`; `readme.txt` stated `Stable tag: 7.3.0`
@@ -181,6 +199,10 @@ HTTP 400 {"code":"rest_missing_callback_param","message":"Missing parameter(s): 
 5. https://hsebox.smatos.pt
 
 ## Remediation
+
+### Published fix
+
+The [CNA record](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/144xxx/CVE-2026-144509.json) identifies **7.3.1** as the fixed version. Upgrade affected installations using the [vendor's plugin update page](https://wordpress.org/plugins/wpdm-premium-packages/).
 
 ### Temporary mitigation
 
